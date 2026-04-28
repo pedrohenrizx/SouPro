@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevConnect - Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen flex flex-col">
+    <!-- Navbar -->
+    <nav class="bg-white dark:bg-gray-800 shadow p-4 flex justify-between items-center">
+        <a href="/index.html" class="text-xl font-bold text-blue-600 dark:text-blue-400">DevConnect</a>
+        <div class="flex items-center space-x-4">
+            <a href="/notifications.html" class="hover:text-blue-500">Alerts</a>
+            <a href="/groups.html" class="hover:text-blue-500">Groups</a>
+            <a href="/messages.html" class="hover:text-blue-500">Messages</a>
+            <a href="/profile.html" class="hover:text-blue-500">Profile</a>
+            <button id="themeToggle" class="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">Toggle Theme</button>
+            <span id="userNameDisplay" class="font-medium hidden sm:inline"></span>
+            <button id="logoutBtn" class="text-sm text-red-500 hover:text-red-700">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto p-4 max-w-3xl">
+        <div class="bg-white dark:bg-gray-800 p-6 rounded shadow mb-6">
+            <h2 class="text-2xl font-semibold mb-4">Your Profile</h2>
+            <form id="profileForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium">Name</label>
+                    <input type="text" id="profileName" disabled class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100 dark:bg-gray-700 dark:border-gray-600 text-gray-500 cursor-not-allowed">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium">Email</label>
+                    <input type="email" id="profileEmail" disabled class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100 dark:bg-gray-700 dark:border-gray-600 text-gray-500 cursor-not-allowed">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium">Bio</label>
+                    <textarea id="profileBio" rows="3" placeholder="Tell us about yourself..." class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md dark:bg-gray-700 dark:border-gray-600 focus:outline-none focus:ring-blue-500 focus:border-blue-500"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium">Favorite Technologies (comma separated)</label>
+                    <input type="text" id="profileTech" placeholder="e.g. JavaScript, Python, React" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md dark:bg-gray-700 dark:border-gray-600 focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700">
+                    Save Changes
+                </button>
+                <p id="profileMsg" class="text-sm text-center hidden"></p>
+            </form>
+        </div>
+    </main>
+
+    <script src="/js/profile.js"></script>
+</body>
+</html>
